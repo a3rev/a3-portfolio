@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 3.3.2 - 2026/12/10 =
+* Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
+* Tweak - The admin menu stylesheet now loads with the plugin version, so browsers fetch the updated file after each update
+* Tweak - Tested for compatibility with WordPress 7.2
+
 = 3.3.1 - 2026/07/03 =
 * Security - Hardening release: added capability checks to several admin AJAX handlers, removed an unused legacy compatibility routine, and tightened data sanitization/escaping in a few places.
 * Tweak - Minor code-quality cleanup.
@@ -62,6 +67,11 @@
 * Plugin Framework - Default value will get fonts set in the theme.
 * Plugin Framework - Change generate typography style for change on typography control
 * Plugin Framework - Remove fontawesome lib
+
+= 3.0.2 - 2022/11/01 =
+* This maintenance release has a security vulnerability patch, plus compatibility with WordPress major version 6.1.0
+* Tweak - Test for compatibility with WordPress 6.1
+* Security - This release has a patch for a security vulnerability
 
 = 3.0.1 - 2022/09/19 =
 * This maintenance release fixes a missing content filter on portfolio item pages
@@ -178,6 +188,13 @@
 * This maintenance release is for compatibility with WordPress major version 5.5 and WooCommerce 4.3.1.
 * Tweak - Test for compatibility with WordPress 5.5
 * Tweak - Test for compatibility with WooCommerce 4.3.1
+
+= 2.9.3 - 2020/07/20 =
+* This maintenance release has a performance tweak, plus compatibility with WordPress 5.4.2, Gutenberg 8.5.1 and WooCommerce 4.3.0
+* Tweak - Reduce the block scripts on first load in the Gutenberg Editor
+* Tweak - Test for compatibility with WordPress 5.4.2
+* Tweak - Test for compatibility with WooCommerce 4.3.0
+* Tweak - Test for compatibility with Gutenberg 8.5.1
 
 = 2.9.2 - 2020/03/24 =
 * This maintenace release fixes a bug that creates an error with JSON loaded from AJAX

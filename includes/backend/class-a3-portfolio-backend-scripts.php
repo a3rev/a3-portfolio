@@ -34,7 +34,7 @@ class Scripts
 		wp_enqueue_style( 'a3rev-wp-admin-style', A3_PORTFOLIO_CSS_URL . '/a3_wp_admin.css' );
 
 		// Add admin sidebar menu css
-		wp_enqueue_style( 'a3rev-admin-a3-portfolio-sidebar-menu-style', A3_PORTFOLIO_CSS_URL . '/admin_sidebar_menu.css' );
+		wp_enqueue_style( 'a3rev-admin-a3-portfolio-sidebar-menu-style', A3_PORTFOLIO_CSS_URL . '/admin_sidebar_menu.css', array(), A3_PORTFOLIO_VERSION );
 	}
 
 	public function load_addons_page_scripts() {

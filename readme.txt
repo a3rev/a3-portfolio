@@ -169,6 +169,7 @@ Automatic installation is the easiest option as WordPress handles the file trans
 
 = 3.3.2 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
+* Tweak - The admin menu stylesheet now loads with the plugin version, so browsers fetch the updated file after each update
 * Tweak - Tested for compatibility with WordPress 7.2
 
 = 3.3.1 - 2026/07/03 =

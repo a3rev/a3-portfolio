@@ -178,6 +178,13 @@ function a3_portfolio_get_page_children( $page_id ) {
 	return $page_ids;
 }
 
+// Check if current user can view a portfolio item
+function a3_portfolio_can_view_item( $portfolio_id ) {
+	if ( $portfolio_id < 1 || 'a3-portfolio' !== get_post_type( $portfolio_id ) || post_password_required( $portfolio_id ) ) return false;
+
+	return 'publish' === get_post_status( $portfolio_id ) || current_user_can( 'read_post', $portfolio_id );
+}
+
 function a3_portfolio_get_gallery( $portfolio_id ) {
 	if ( $portfolio_id < 1 ) return false;
 
@@ -210,6 +217,9 @@ function a3_portfolio_get_gallery( $portfolio_id ) {
 	}
 
 	$portfolio_gallery = array_map( 'trim', array_filter( $portfolio_gallery ) );
+	$portfolio_gallery = array_values( array_filter( $portfolio_gallery, function( $id ) {
+		return 'attachment' === get_post_type( $id );
+	} ) );
 
 	if ( ! is_array( $portfolio_gallery ) || count( $portfolio_gallery ) < 1 ) {
 		$portfolio_gallery = false;

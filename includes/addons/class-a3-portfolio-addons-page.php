@@ -53,6 +53,10 @@ class Addons
 		 * );
 		*/
 
+		if ( ! is_array( $addons ) ) {
+			$addons = array();
+		}
+
 		$third_party_addons = apply_filters( 'a3_portfolio_third_party_addons', array() );
 
 		$all_addons = array_merge( $addons, $third_party_addons );

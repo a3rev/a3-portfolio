@@ -208,7 +208,7 @@ class AJAX {
 					}
 
 					// Update post terms
-					if ( $is_attribute_have_terms && taxonomy_exists( $attribute_name ) ) {
+					if ( $is_attribute_have_terms && taxonomy_is_portfolio_attribute( $attribute_name ) ) {
 						wp_set_object_terms( $post_id, $values, $attribute_name );
 					}
 

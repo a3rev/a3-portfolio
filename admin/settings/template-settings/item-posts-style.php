@@ -128,6 +128,8 @@ class Item_Posts extends FrameWork\Admin_UI
 	/*-----------------------------------------------------------------------------------*/
 	public function after_save_settings() {
 		if ( isset( $_POST['bt_save_settings'] ) && isset( $_POST['portfolio_inner_container_single_main_image_width_reset'] ) ) {
+			check_admin_referer( 'save_settings_' . $this->plugin_name );
+
 			delete_option( 'portfolio_inner_container_single_main_image_width_reset' );
 			global $wpdb;
 			$wpdb->query( "DELETE FROM ".$wpdb->postmeta." WHERE meta_key='_a3_portfolio_meta_layout_column' OR meta_key='_a3_portfolio_meta_gallery_wide' OR meta_key='_a3_portfolio_meta_thumb_position' " );

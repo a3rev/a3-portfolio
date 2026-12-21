@@ -84,7 +84,7 @@ if ( (int) trim( $a3_portfolio_global_settings['gallery_thumbnail_height'] ) > 0
 		<div data-bg="<?php echo $thumb[0]; ?>"
 			data-originalfull="<?php echo $large_url[0]; ?>"
 			<?php echo $large_srcset; ?>
-			data-caption="<?php echo $the_caption; ?>"
+			data-caption="<?php echo htmlspecialchars( $the_caption, ENT_QUOTES, get_option( 'blog_charset' ) ); ?>"
 			class="a3-portfolio-gallery-thumb-lazy pg_grid_content"
 			item_id="<?php echo $i; ?>"
 			style="background:url(<?php echo $image_blank; ?>) no-repeat center center;"></div>

@@ -4,7 +4,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: a3 Portfolio, Portfolio, Post Portfolio, Showcase, Image Showcase, Image Portfolio, Gallery, Photo Gallery, Image Gallery
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 3.3.2
+Stable tag: 3.3.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -167,6 +167,14 @@ Automatic installation is the easiest option as WordPress handles the file trans
 
 == Changelog ==
 
+= 3.3.3 - 2026/12/21 =
+* This maintenance release has security hardening - please run this update now.
+* Security - Tightened input and permission checks on portfolio pages, blocks, widgets and settings, and output escaping
+* Tweak - Portfolio lists show published items
+* Tweak - Password protected items are left out of portfolio lists
+* Tweak - Duplicate keeps private items private, and copies unpublished items as drafts. It publishes only when the user can publish
+* Fix - Settings pages open when the add-ons list cannot be loaded
+
 = 3.3.2 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
 * Tweak - The admin menu stylesheet now loads with the plugin version, so browsers fetch the updated file after each update
@@ -219,6 +227,9 @@ Automatic installation is the easiest option as WordPress handles the file trans
 The full changelog, back to 1.0.0, is in [changelog.txt](https://plugins.svn.wordpress.org/a3-portfolio/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.3.3 =
+This maintenance release has security hardening - please run this update now.
 
 = 3.3.0 =
 This maintenance release has bug fixes and compatibility with WordPress 7.0

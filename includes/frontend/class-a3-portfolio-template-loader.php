@@ -15,6 +15,7 @@ class Template_Loader
 		// Process template for Portfolio plugin
 		add_filter( 'request', array( $this, 'filter_query_request' ) );
 		add_filter( 'parse_query', array( $this, 'mark_portfolio_query' ), 12 );
+		add_action( 'pre_get_posts', array( $this, 'filter_taxonomy_query' ) );
 		add_action( 'template_redirect', array( $this, 'start_the_query' ), 8 );
 		add_filter( 'request', array( $this, 'portfolio_remove_page_from_query_string' ) );
 		add_filter( 'archive_template', array( $this, 'portfolio_the_category_template' ) );
@@ -79,6 +80,13 @@ class Template_Loader
 		return $query;
 	}
 
+	// Leave password protected items out of the category and tag pages
+	public function filter_taxonomy_query( $query ) {
+		if ( ! is_admin() && $query->is_main_query() && $query->is_tax && array_intersect( array( 'portfolio_cat', 'portfolio_tag' ), array_keys( $query->tax_query->queried_terms ) ) ) {
+			$query->set( 'has_password', false );
+		}
+	}
+
 	/**
 	 * start_the_query
 	 */
@@ -107,11 +115,13 @@ class Template_Loader
 			}
 			if ( empty( $portfolio_query_vars ) ) {
 				$portfolio_query_vars = array(
-					'post_status' => 'publish, locked, private',
-					'post_parent' => 0,
-					'order'       => apply_filters('portfolio_order','DESC')
+					'post_status'  => is_user_logged_in() ? 'publish, private' : 'publish',
+					'perm'         => 'readable',
+					'has_password' => false,
+					'post_parent'  => 0,
+					'order'        => apply_filters('portfolio_order','DESC')
 				);
-				if($wp_query->query_vars['preview'])
+				if ( $wp_query->query_vars['preview'] && current_user_can( 'edit_others_posts' ) && current_user_can( 'read_private_posts' ) )
 					$portfolio_query_vars['post_status'] = 'any';
 
 				$portfolio_query_vars['orderby'] = 'post_date';
@@ -321,6 +331,9 @@ class Template_Loader
 
 		// If we are a single products page
 		if ( $wp_query->post->post_type == 'a3-portfolio' && ! is_archive() && $wp_query->post_count <= 1 ) {
+
+			// Keep the password form until the password is entered
+			if ( post_password_required( $wp_query->post ) ) return $content;
 
 			remove_filter( 'the_content', array( $this, 'single_template'), 9 );
 			remove_filter( 'the_content', 'wpautop' );

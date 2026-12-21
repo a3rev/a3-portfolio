@@ -137,6 +137,8 @@ class Settings {
 
 		// We need to save the options ourselves; settings api does not trigger save for the permalinks page
 		if ( isset( $_POST['permalink_structure'] ) || isset( $_POST['category_base'] ) && isset( $_POST['portfolio_permalink'] ) ) {
+			check_admin_referer( 'update-permalink' );
+
 			if ( function_exists( 'switch_to_locale' ) ) {
 				switch_to_locale( get_locale() );
 			}

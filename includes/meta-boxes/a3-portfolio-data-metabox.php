@@ -572,7 +572,7 @@ class Metabox
 					}
 
 					// Update post terms
-					if ( $is_attribute_have_terms && taxonomy_exists( $attribute_name ) ) {
+					if ( $is_attribute_have_terms && taxonomy_is_portfolio_attribute( $attribute_name ) ) {
 
 						foreach( $values as $key => $value ) {
 							$term = get_term_by( 'slug', trim( $value ), $attribute_name );

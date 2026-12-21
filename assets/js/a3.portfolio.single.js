@@ -58,14 +58,14 @@ jQuery(document).ready(function () {
 		}
 	});
 
-	jQuery(document).on("click",".pg_grid_content",function(){
+	jQuery(document).on("click",".pg_grid_content[item_id]",function(){
 		var current_thumb_click = jQuery(this);
 		var item_id = jQuery(this).attr('item_id');
 		var active_larg_img_container = jQuery(this).parents('.a3-portfolio-single-wrap').find( '.a3-portfolio-item-image-container');
 
 		active_larg_img_container.find('img').attr("srcset",'');
 		active_larg_img_container.find('.a3-portfolio-loading').fadeIn( 400,function () {
-			active_larg_img_container.find('img').attr('src', current_thumb_click.attr('data-originalfull')).attr('item_id', item_id );
+			active_larg_img_container.find('img').attr('src', current_thumb_click.attr('data-originalfull')).not('.pg_grid_content').attr('item_id', item_id );
 
 			var activate_larg_original_srcset = current_thumb_click.attr('data-osrcset');
 		 	if ( typeof activate_larg_original_srcset !== 'undefined' && activate_larg_original_srcset !== false ) {

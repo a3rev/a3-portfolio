@@ -445,6 +445,9 @@
 	// Add ColorBox's event bindings
 	function addBindings() {
 		function clickHandler(e) {
+			// only the elements that were set up by colorbox()
+			if ( ! $.data( this, colorbox ) ) return;
+
 			// ignore non-left-mouse-clicks and clicks modified with ctrl / command, shift, or alt.
 			// See: http://jacklmoore.com/notes/click-events/
 			if (!(e.which > 1 || e.shiftKey || e.altKey || e.metaKey)) {

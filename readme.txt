@@ -174,6 +174,7 @@ Automatic installation is the easiest option as WordPress handles the file trans
 * Tweak - Password protected items are left out of portfolio lists
 * Tweak - Duplicate keeps private items private, and copies unpublished items as drafts. It publishes only when the user can publish
 * Fix - Settings pages open when the add-ons list cannot be loaded
+* Fix - WebP pictures open in the gallery pop-up of the item page
 
 = 3.3.2 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high

@@ -17,7 +17,7 @@
 function a3_portfolio_render_block_item_tags( $attributes, $content, $block ) {
 	extract( $attributes );
 
-	$portfolio_id = ! empty( $attributes['itemID'] ) ? $attributes['itemID'] : '';
+	$portfolio_id = ! empty( $attributes['itemID'] ) ? absint( $attributes['itemID'] ) : get_the_ID();
 	$attributes['enableCardSticker'] = true;
 
 	ob_start();
@@ -26,7 +26,9 @@ function a3_portfolio_render_block_item_tags( $attributes, $content, $block ) {
         echo '<style>'. $inline_css .'</style>';
     }
     
-	a3_portfolio_get_tags_sticker( $portfolio_id, true, 'under-image' );
+	if ( a3_portfolio_can_view_item( $portfolio_id ) ) {
+		a3_portfolio_get_tags_sticker( $portfolio_id, true, 'under-image' );
+	}
 	$output = ob_get_clean();
 
 	$class_name = 'wp-block-a3-portfolios-'. ( $blockID ?? '' );

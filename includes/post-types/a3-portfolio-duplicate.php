@@ -107,17 +107,21 @@ class Duplicate
 	public function create_duplicate_from_item( $post, $parent = 0, $post_status = '' ) {
 		global $wpdb;
 
+		$default_status 	= 'draft';
+		if ( 'private' === $post->post_status || ( 'publish' === $post->post_status && current_user_can( 'publish_posts' ) ) ) {
+			$default_status = $post->post_status;
+		}
 		$new_post_author 	= wp_get_current_user();
 		$new_post_date 		= current_time('mysql');
 		$new_post_date_gmt 	= get_gmt_from_date($new_post_date);
 
 		if ( $parent > 0 ) {
 			$post_parent		= $parent;
-			$post_status 		= $post_status ? $post_status : 'publish';
+			$post_status 		= $post_status ? $post_status : $default_status;
 			$suffix 			= '';
 		} else {
 			$post_parent		= $post->post_parent;
-			$post_status 		= $post_status ? $post_status : 'publish';
+			$post_status 		= $post_status ? $post_status : $default_status;
 			$suffix 			= ' ' . __("(Copy)", 'a3-portfolio' );
 		}
 

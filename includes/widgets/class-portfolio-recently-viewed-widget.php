@@ -48,12 +48,17 @@ class Recently_Viewed extends \WP_Widget {
 
 		do_action( 'a3_portfolio_before_recently_widget' );
 
-		if ( isset($_COOKIE['portfolio_recentviews' . $current_lang ]) && is_array(json_decode($_COOKIE['portfolio_recentviews' . $current_lang ])) && count(json_decode($_COOKIE['portfolio_recentviews' . $current_lang ])) > 0 ) {
+		// Just show the portfolio items that current user can view
+		$portfolio_recently_viewed = isset($_COOKIE['portfolio_recentviews' . $current_lang ]) && is_string($_COOKIE['portfolio_recentviews' . $current_lang ]) ? json_decode($_COOKIE['portfolio_recentviews' . $current_lang ]) : array();
+		$portfolio_recently_viewed = is_array( $portfolio_recently_viewed ) ? array_map( 'absint', array_filter( $portfolio_recently_viewed, 'is_numeric' ) ) : array();
+		$portfolio_recently_viewed = array_filter( $portfolio_recently_viewed, 'a3_portfolio_can_view_item' );
+
+		if ( count( $portfolio_recently_viewed ) > 0 ) {
 
 			$result_html .= '<div class="portfolio_recently_viewed_container">
 			<div class="blockui-waiting"></div>
 			<ul class="portfolio_recently_viewed">';
-			$portfolio_recently_viewed = array_reverse(json_decode($_COOKIE['portfolio_recentviews' . $current_lang ]));
+			$portfolio_recently_viewed = array_reverse( $portfolio_recently_viewed );
 			foreach ( $portfolio_recently_viewed as $portfolio_id ) {
 				$_blank = a3_portfolio_get_image_blank();
 
@@ -76,13 +81,13 @@ class Recently_Viewed extends \WP_Widget {
 
 					$alt = get_post_meta( $portfolio_gallery[0], '_wp_attachment_image_alt', true );
 					if ( empty( $alt ) ) {
-						$alt = get_the_title( $portfolio_id );
+						$alt = wp_strip_all_tags( get_the_title( $portfolio_id ) );
 					}
 
 					$img = '<img
 						class="a3_porfolio_thumb_widget_lazy thumbnail"
 						src="'.$thumb[0].'"
-						alt="'.$alt.'"
+						alt="'.esc_attr( $alt ).'"
 						'.$thumb_srcset.'
 						'.$thumb_sizes.'
 					/>';

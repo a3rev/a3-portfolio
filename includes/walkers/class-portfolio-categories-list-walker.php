@@ -192,7 +192,8 @@ class Cat_List extends \Walker {
 			'orderby'		=> $orderby,
 			'order'			=> 'ASC',
 			'post_type'		=> 'a3-portfolio',
-			'post_status'	=> 'publish'
+			'post_status'	=> 'publish',
+			'has_password'	=> false
 		);
 
 		if ( 'date_asc' === $orderby ) {

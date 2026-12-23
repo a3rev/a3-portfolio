@@ -338,7 +338,7 @@ jQuery(document).ready(function () {
 		}, 15000 );
 	});
 
-	jQuery(document).on( 'click', '.pg_grid_content',function(){
+	jQuery(document).on( 'click', '.pg_grid_content[item_id]',function(){
 		var current_thumb_click = jQuery(this);
 		var current_card_activated = jQuery('body').find('.a3-portfolio-item.active');
 		var portfolio_boxes = current_card_activated.parents('.a3-portfolio-box-content');
@@ -857,13 +857,6 @@ jQuery(document).ready(function () {
 
 		active_larg_img.imagesLoaded(function() {
 			var offset = pdcc.height()+pvctrl+pdvpad + parseInt(pdv.css('marginBottom'),0);
-
-			// FIRE THE CALLBACK HERE
-			try{
-				var callback = new Function(thumb.data('callback'));
-				callback();
-			} catch(e) {
-			}
 
 			jQuery.each(itemstomove,function() {
 				var thumb = jQuery(this);

@@ -87,6 +87,7 @@ class Hooks
 			'order'					=> 'ASC',
 			'post_type'				=> 'a3-portfolio',
 			'post_status'			=> 'publish',
+			'has_password'			=> false,
 		));
 
 		$all_cats      = a3_portfolio_get_all_categories_visiable( 0, '– ', false );

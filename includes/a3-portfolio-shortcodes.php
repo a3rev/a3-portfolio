@@ -19,6 +19,7 @@ function a3_portfolio_get_main_page( $type = 'none', $column = '', $number_items
 	$query_args = array(
 		'post_type'           => 'a3-portfolio',
 		'post_status'         => 'publish',
+		'has_password'        => false,
 		'posts_per_page'      => (int) $number_items,
 		'paged'               => '',
 		'order'               => apply_filters('portfolio_order','DESC'),
@@ -106,6 +107,7 @@ function a3_portfolio_get_item_ids_page( $item_ids = -1, $column = '', $custom_s
 	$query_args = array(
 		'post_type'           => 'a3-portfolio',
 		'post_status'         => 'publish',
+		'has_password'        => false,
 		'orderby'             => 'post__in',
 		'posts_per_page'      => -1,
 		'paged'               => '',
@@ -125,7 +127,7 @@ function a3_portfolio_get_item_ids_page( $item_ids = -1, $column = '', $custom_s
 			'container_id'		=> $additional_params['blockID'] ?? '',
 			'item_ids'          => $item_ids_get,
 			'number_columns'    => $column,
-			'custom_style'      => $custom_style,
+			'custom_style'      => esc_attr( $custom_style ),
 			'additional_params' => $additional_params
 		)
 	) ;
@@ -179,6 +181,7 @@ function a3_portfolio_get_categories_page( $cat_ids, $column = '', $number_items
 	$category_args = array(
 		'post_type'      => 'a3-portfolio',
 		'post_status'    => 'publish',
+		'has_password'   => false,
 		'order'          => apply_filters( 'portfolio_order', 'DESC' ),
 		'orderby'        => 'post_date',
 		'posts_per_page' => (int) $number_items,
@@ -262,6 +265,7 @@ function a3_portfolio_get_tags_page( $tag_ids, $column = '', $number_items = -1,
 	$category_args = array(
 		'post_type'      => 'a3-portfolio',
 		'post_status'    => 'publish',
+		'has_password'   => false,
 		'order'          => apply_filters( 'portfolio_order', 'DESC' ),
 		'orderby'        => 'post_date',
 		'posts_per_page' => (int) $number_items,

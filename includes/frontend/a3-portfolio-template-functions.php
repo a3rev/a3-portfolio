@@ -50,7 +50,7 @@ function a3_portfolio_get_css_file_url( $file = '' ) {
  */
 function a3_portfolio_get_template( $template_name, $args = array() ) {
 	if ( $args && is_array( $args ) ) {
-		extract( $args );
+		extract( $args, EXTR_SKIP );
 	}
 
 	$template_file_path = a3_portfolio_get_template_file_path( $template_name );
@@ -88,8 +88,8 @@ function a3_portfolio_get_template( $template_name, $args = array() ) {
  * @return PATH to the file
  */
 function a3_portfolio_get_template_file_path( $file = '' ) {
-	// If we're not looking for a file, do not proceed
-	if ( empty( $file ) )
+	// If we're not looking for a template file, do not proceed
+	if ( empty( $file ) || 0 !== validate_file( $file ) )
 		return;
 
 	// Look for file in stylesheet
@@ -444,13 +444,13 @@ function a3_portfolio_card_get_first_thumb_image( $portfolio_id = 0, $gallery = 
 		if ( $card_url && $card_url[0] != '' ) {
 			$alt = get_post_meta( $gallery[0], '_wp_attachment_image_alt', true );
 			if ( empty( $alt ) ) {
-				$alt = get_the_title( $portfolio_id );
+				$alt = wp_strip_all_tags( get_the_title( $portfolio_id ) );
 			}
 
 			$main_card_image = '<img
 				class="a3-portfolio-thumb-lazy attachment-a3-portfolio wp-post-image"
 				src="'.$card_url[0].'"
-				alt="'.$alt.'"
+				alt="'.esc_attr( $alt ).'"
 				'.$card_srcset.'
 				'.$card_sizes.'
 			/>';
@@ -646,7 +646,7 @@ function a3_portfolio_tags_sticker( $portfolio_id = 0, $enableSticker = false, $
 	$tags_html = apply_filters( 'a3_portfolio_tags_sticker', $tags_html, $portfolio_id );
 
 	if ( $tags_html ) {
-		$tags_html = '<div class="a3-portfolio-tags-sticker ' . $position . '">' . $tags_html . '</div>';
+		$tags_html = '<div class="a3-portfolio-tags-sticker ' . esc_attr( $position ) . '">' . $tags_html . '</div>';
 	}
 
 	if ( $echo ) {
@@ -774,10 +774,10 @@ function a3_portfolio_get_first_large_image( $gallery = array(), $echo = true ) 
 			$main_large_image = '<img
 				class="'.$large_image_class.'"
 				src="'.$_blank.'"
-				alt="'.$alt.'"
+				alt="'.esc_attr( $alt ).'"
 				item_id="1"
 				data-original="'.$large_url[0].'"
-				data-caption="'.$the_caption.'"
+				data-caption="'.htmlspecialchars( $the_caption, ENT_QUOTES, get_option( 'blog_charset' ) ).'"
 				'.$large_srcset.'
 				'.$large_sizes.'
 			/>';
@@ -1113,7 +1113,12 @@ function a3_portfolio_single_get_layout_column_class( $portfolio_id = 0 ) {
 function a3_portfolio_generate_sticker_inline_css( $attributes ) {
 	global $a3_portfolio_blocks_styles;
 
-	$blockID           = $attributes['blockID'];
+	// Clean the values of block attributes before use them inside of style tag
+	$attributes = map_deep( $attributes, function( $value ) {
+		return is_string( $value ) ? str_replace( array( '{', '}', '<', '>', ';' ), '', $value ) : $value;
+	} );
+
+	$blockID           = sanitize_html_class( $attributes['blockID'] ?? '' );
 	$enableCardSticker = $attributes['enableCardSticker'] ?? false;
 	$styleCardSticker  = $attributes['styleCardSticker'] ?? array();
 	$enableDropDownSticker = $attributes['enableDropDownSticker'] ?? false;

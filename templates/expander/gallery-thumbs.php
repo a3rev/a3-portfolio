@@ -84,7 +84,7 @@ if ( (int) trim( $a3_portfolio_global_settings['gallery_thumbnail_height'] ) > 0
 		<div data-bg="<?php echo $thumb[0]; ?>"
 			data-originalfull="<?php echo $large_url[0]; ?>"
 			<?php echo $large_srcset; ?>
-			data-caption="<?php echo $the_caption; ?>"
+			data-caption="<?php echo htmlspecialchars( $the_caption, ENT_QUOTES, get_option( 'blog_charset' ) ); ?>"
 			class="a3-portfolio-gallery-thumb-lazy pg_grid_content"
 			item_id="<?php echo $i; ?>"
 			style="background:url(<?php echo $image_blank; ?>) no-repeat center center;"></div>
@@ -101,8 +101,8 @@ if ( (int) trim( $a3_portfolio_global_settings['gallery_thumbnail_height'] ) > 0
 		$(function(){
 			$(document).on("click", ".a3-portfolio-image-gallery", function(ev) {
 				var a3_gallery_item_id = $(this).attr("item_id");
-				$(".a3_portfolio_lightbox_<?php echo $portfolio_id; ?>").colorbox({ current:"", rel:"a3_portfolio_lightbox_<?php echo $portfolio_id; ?>", maxWidth:"100%" });
-				$(".a3_portfolio_lightbox_<?php echo $portfolio_id; ?>_" + a3_gallery_item_id).colorbox({ current:"", open:true, maxWidth:"100%" });
+				$(".a3_portfolio_lightbox_<?php echo $portfolio_id; ?>").colorbox({ current:"", rel:"a3_portfolio_lightbox_<?php echo $portfolio_id; ?>", maxWidth:"100%", photo:true, title:" " });
+				$(".a3_portfolio_lightbox_<?php echo $portfolio_id; ?>_" + a3_gallery_item_id).colorbox({ current:"", open:true, maxWidth:"100%", photo:true, title:" " });
 				ev.preventDefault();
 			});
 		});

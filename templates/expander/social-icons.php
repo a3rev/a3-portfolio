@@ -19,6 +19,8 @@ $postlink          = esc_url( get_permalink( $portfolio_id ) );
 $portfolio_gallery = a3_portfolio_get_gallery( $portfolio_id );
 $postimage         = a3_portfolio_get_first_thumb_image_url( $portfolio_id, $portfolio_gallery, 'portfolio-gallery-image', false );
 
+$share_title       = rawurlencode( html_entity_decode( wp_strip_all_tags( get_the_title( $portfolio_id ) ), ENT_QUOTES, get_option( 'blog_charset' ) ) );
+
 $desc              = stripslashes( $portfolio_data->post_content );
 $desc              = strip_tags( $desc );
 $desc              = htmlspecialchars( $desc );
@@ -43,7 +45,7 @@ $desc              = preg_replace( '#' . $pattern . '#s', '', $desc );
 	<span class="social-action social-action-twitter">
 
 		<a onclick="window.open(this.href, 'popupwindow', 'width=550,height=420,scrollbars,resizable'); return false;"
-			href="https://twitter.com/share?url=<?php echo $postlink; ?>&counturl=<?php echo $postlink; ?>&text=<?php echo get_the_title( $portfolio_id ); ?>"><?php echo a3_portfolio_ei_ict_t__( 'Social - Twitter', __( 'Twitter', 'a3-portfolio' ) ); ?></a>
+			href="https://twitter.com/share?url=<?php echo $postlink; ?>&counturl=<?php echo $postlink; ?>&text=<?php echo $share_title; ?>"><?php echo a3_portfolio_ei_ict_t__( 'Social - Twitter', __( 'Twitter', 'a3-portfolio' ) ); ?></a>
 
 	</span>
 
@@ -65,7 +67,7 @@ $desc              = preg_replace( '#' . $pattern . '#s', '', $desc );
 
 	<span class="social-action social-action-pinterest_mod">
 
-		<a onclick="window.open('http://pinterest.com/pin/create/button/?url=<?php echo $postlink; ?>&media=<?php echo urlencode( $postimage ); ?>&description=<?php echo get_the_title( $portfolio_id ); ?>', 'popupwindow', 'width=670,height=300,scrollbars,resizable'); return false;"
+		<a onclick="window.open('http://pinterest.com/pin/create/button/?url=<?php echo $postlink; ?>&media=<?php echo urlencode( $postimage ); ?>&description=<?php echo $share_title; ?>', 'popupwindow', 'width=670,height=300,scrollbars,resizable'); return false;"
 			href="#"><?php echo a3_portfolio_ei_ict_t__( 'Social - Pinterest', __( 'Pinterest', 'a3-portfolio' ) ); ?></a>
 
 	</span>
